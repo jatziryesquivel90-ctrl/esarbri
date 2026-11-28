@@ -1,52 +1,106 @@
+"use client";
 
-const products = [
-  {
-    name: "RQDILAND 1",
-    category: "Nutrición vegetal",
-    stage: "Etapa vegetativa",
-    description: "Producto destinado a la etapa vegetativa del cultivo.",
-  },
-  {
-    name: "RQDILAND 2",
-    category: "Nutrición vegetal",
-    stage: "Floreo y amarre de fruta",
-    description: "Producto destinado a la etapa de floración y amarre de fruta.",
-  },
-  {
-    name: "RQDILAND 3",
-    category: "Nutrición vegetal",
-    stage: "Llenado de fruta",
-    description: "Producto destinado a la etapa de llenado de fruta.",
-  },
-  {
-    name: "KAMIFUL",
-    category: "Bioestimulante",
-    stage: "Consultar ficha técnica",
-    description: "Consulta su información técnica y recomendaciones de uso.",
-  },
-  {
-    name: "RADILAN",
-    category: "Bioestimulante",
-    stage: "Consultar ficha técnica",
-    description: "Consulta su información técnica y recomendaciones de uso.",
-  },
-  {
-    name: "LAXMIN",
-    category: "Bioestimulante",
-    stage: "Consultar ficha técnica",
-    description: "Consulta su información técnica y recomendaciones de uso.",
-  },
-  {
-    name: "MIKELE",
-    category: "Bioestimulante",
-    stage: "Consultar ficha técnica",
-    description: "Consulta su información técnica y recomendaciones de uso.",
-  },
-];
-
-
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 export default function Home() {
+  const [products, setProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [cart, setCart] = useState<any[]>([]);
+  const whatsappNumber = "524721791265";
+  const [customerName, setCustomerName] = useState("");
+const [customerBusiness, setCustomerBusiness] = useState("");
+const [customerLocation, setCustomerLocation] = useState("");
+const [customerPhone, setCustomerPhone] = useState("");
+const [customerComments, setCustomerComments] = useState("");
+  const sendWhatsAppOrder = () => {
+  if (!customerName.trim() || !customerLocation.trim() || !customerPhone.trim()) {
+    alert("Por favor completa tu nombre, ubicación y teléfono.");
+    return;
+  }
+
+  const message = `
+Hola, quiero realizar el siguiente pedido a ESARBRI.
+
+DATOS DEL CLIENTE:
+Nombre: ${customerName}
+Rancho o empresa: ${customerBusiness || "No especificado"}
+Ubicación: ${customerLocation}
+Teléfono: ${customerPhone}
+Comentarios: ${customerComments || "Sin comentarios"}
+
+PRODUCTOS:
+${cart
+  .map(
+    (item) =>
+      `• ${item.name} - ${item.volume} litros x ${item.quantity} = $${(
+        item.price * item.quantity
+      ).toLocaleString("es-MX")} MXN`
+  )
+  .join("\n")}
+
+Total: $${cart
+    .reduce((total, item) => total + item.price * item.quantity, 0)
+    .toLocaleString("es-MX")} MXN
+
+Quedo pendiente de la confirmación. ¡Gracias!
+`;
+
+  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+
+  window.open(url, "_blank");
+};
+
+  const addToCart = (product: any, presentation: any) => {
+  setCart((currentCart) => {
+    const existingItem = currentCart.find(
+      (item) =>
+        item.name === product.name &&
+        item.volume === presentation.volume
+    );
+
+    if (existingItem) {
+      return currentCart.map((item) =>
+        item.name === product.name &&
+        item.volume === presentation.volume
+          ? { ...item, quantity: item.quantity + 1 }
+          : item
+      );
+    }
+
+    return [
+      ...currentCart,
+      {
+        name: product.name,
+        volume: presentation.volume,
+        price: Number(presentation.price_mxn),
+        quantity: 1,
+      },
+    ];
+  });
+};
+
+
+  useEffect(() => {
+    async function getProducts() {
+      const { data, error } = await supabase
+        .from("products")
+        .select("name, presentations(volume, price_mxn)");
+
+      if (error) {
+        console.error("Error al cargar productos:", error);
+        setError("No se pudieron cargar los productos.");
+      } else {
+        setProducts(data || []);
+      }
+
+      setLoading(false);
+    }
+
+    getProducts();
+  }, []);
+
   return (
     <main className="min-h-screen bg-[#F7FAF5] text-[#174D2C]">
       <header className="bg-[#174D2C] text-white">
@@ -67,6 +121,8 @@ export default function Home() {
           </a>
         </nav>
       </header>
+      <section className="bg-[#174D2C] px-6 py-20 text-white">
+        <div className="mx-auto max-w-7xl">
 
      
 <h1 className="mt-8 max-w-3xl text-5xl font-black leading-tight md:text-7xl">
@@ -105,6 +161,14 @@ export default function Home() {
       </section>
 
       <section id="productos" className="bg-[#EAF5E5] px-6 py-20">
+        {loading && (
+  <p className="mt-8 text-center">Cargando productos...</p>
+)}
+
+{error && (
+  <p className="mt-8 text-center text-red-600">{error}</p>
+)}
+
         <div className="mx-auto max-w-7xl">
           <span className="font-bold uppercase tracking-widest text-green-700">
             Nuestro catálogo
@@ -116,20 +180,187 @@ export default function Home() {
             Explora nuestras categorías de productos agrícolas.
           </p>
 
-          <div className="mt-10 grid gap-6 md:grid-cols-3">
-            {products.map((product) => (
-              <article key={product.name} className="rounded-2xl bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-[#EAF5E5] text-5xl">
-                  {product.icon}
-                </div>
-                <h3 className="mt-6 text-xl font-bold">{product.name}</h3>
-                <p className="mt-3 leading-7 text-gray-600">{product.description}</p>
-                <a href="#contacto" className="mt-6 inline-block font-bold text-green-700">
-                  Conocer más →
-                </a>
-              </article>
-            ))}
+          
+<div className="mt-10 grid gap-6 md:grid-cols-3">
+  {products.map((product) => (
+    <article
+      key={product.name}
+      className="rounded-2xl bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+    >
+      <h3 className="text-xl font-bold">{product.name}</h3>
+
+      <div className="mt-5 space-y-4">
+        {product.presentations?.map((presentation: any, index: number) => (
+          <div key={index} className="rounded-xl bg-[#EAF5E5] p-4">
+            <p className="text-sm text-gray-600">
+              Presentación: {presentation.volume} litros
+
+            </p>
+
+            <p className="mt-2 text-2xl font-black text-green-800">
+              {Number(presentation.price_mxn).toLocaleString("es-MX", {
+                style: "currency",
+                currency: "MXN",
+              })}
+            </p>
+            <button
+  onClick={() => addToCart(product, presentation)}
+  className="mt-4 w-full rounded-full bg-[#174D2C] px-5 py-3 font-bold text-white transition hover:bg-green-700"
+>
+  🛒 Agregar al carrito
+</button>
           </div>
+        ))}
+      </div>
+
+      <a
+        href="#contacto"
+        className="mt-6 inline-block font-bold text-green-700"
+      >
+        Conocer más →
+      </a>
+    </article>
+  ))}
+</div>
+
+{cart.length > 0 && (
+  <div className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-2">
+
+    {/* TARJETA DEL CARRITO */}
+    <div className="rounded-2xl border border-green-100 bg-white p-7 shadow-lg">
+      <h2 className="text-2xl font-black text-green-900">
+        🛒 Mi carrito
+      </h2>
+
+      {cart.map((item, index) => (
+        <div
+          key={index}
+          className="mt-5 flex items-center justify-between gap-4 border-b border-green-100 pb-4"
+        >
+          <div>
+            <p className="font-bold text-green-900">{item.name}</p>
+            <p className="text-sm text-gray-500">
+              {item.volume} litros
+            </p>
+
+            <div className="mt-3 flex items-center gap-3">
+              <button
+                onClick={() =>
+                  setCart((currentCart) =>
+                    currentCart
+                      .map((product, i) =>
+                        i === index
+                          ? { ...product, quantity: product.quantity - 1 }
+                          : product
+                      )
+                      .filter((product) => product.quantity > 0)
+                  )
+                }
+                className="rounded-lg bg-gray-200 px-3 py-1 font-bold"
+              >
+                −
+              </button>
+
+              <span className="font-bold">{item.quantity}</span>
+
+              <button
+                onClick={() =>
+                  setCart((currentCart) =>
+                    currentCart.map((product, i) =>
+                      i === index
+                        ? { ...product, quantity: product.quantity + 1 }
+                        : product
+                    )
+                  )
+                }
+                className="rounded-lg bg-[#174D2C] px-3 py-1 font-bold text-white"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <p className="font-bold text-green-900">
+            ${(item.price * item.quantity).toLocaleString("es-MX")} MXN
+          </p>
+        </div>
+      ))}
+
+      <div className="mt-6 rounded-xl bg-[#EAF5E5] p-5">
+        <p className="text-sm font-semibold text-green-800">
+          TOTAL DE TU PEDIDO
+        </p>
+        <p className="mt-2 text-3xl font-black text-green-900">
+          ${cart
+            .reduce((total, item) => total + item.price * item.quantity, 0)
+            .toLocaleString("es-MX")} MXN
+        </p>
+      </div>
+    </div>
+
+    {/* TARJETA DE DATOS DEL CLIENTE */}
+    <div className="rounded-2xl border border-green-100 bg-white p-7 shadow-lg">
+      <h2 className="text-2xl font-black text-green-900">
+        Datos del cliente
+      </h2>
+
+      <p className="mt-2 text-sm text-gray-500">
+        Completa tus datos para solicitar tu pedido.
+      </p>
+
+      <div className="mt-6 space-y-4">
+        <input
+          type="text"
+          placeholder="Nombre completo"
+          value={customerName}
+          onChange={(e) => setCustomerName(e.target.value)}
+          className="w-full rounded-xl border border-gray-200 p-3"
+        />
+
+        <input
+          type="text"
+          placeholder="Rancho o empresa (opcional)"
+          value={customerBusiness}
+          onChange={(e) => setCustomerBusiness(e.target.value)}
+          className="w-full rounded-xl border border-gray-200 p-3"
+        />
+
+        <input
+          type="text"
+          placeholder="Municipio y estado"
+          value={customerLocation}
+          onChange={(e) => setCustomerLocation(e.target.value)}
+          className="w-full rounded-xl border border-gray-200 p-3"
+        />
+
+        <input
+          type="tel"
+          placeholder="Teléfono de contacto"
+          value={customerPhone}
+          onChange={(e) => setCustomerPhone(e.target.value)}
+          className="w-full rounded-xl border border-gray-200 p-3"
+        />
+
+        <textarea
+          placeholder="Comentarios adicionales (opcional)"
+          value={customerComments}
+          onChange={(e) => setCustomerComments(e.target.value)}
+          className="w-full rounded-xl border border-gray-200 p-3"
+          rows={3}
+        />
+
+        <button
+          onClick={sendWhatsAppOrder}
+          className="w-full rounded-full bg-green-600 px-6 py-4 font-bold text-white transition hover:bg-green-700"
+        >
+          Confirmar pedido por WhatsApp
+        </button>
+      </div>
+    </div>
+
+  </div>
+)}
+
         </div>
       </section>
 
@@ -154,5 +385,5 @@ export default function Home() {
         </p>
       </footer>
     </main>
-  );
+   );
 }
