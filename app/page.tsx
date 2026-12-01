@@ -101,6 +101,48 @@ Quedo pendiente de la confirmación. ¡Gracias!
     getProducts();
   }, []);
 
+
+const getProductAssets = (name: string) => {
+  const key = name.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
+  if (key.includes("RQDILAND1")) return {
+    image: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/imagenes/RQDILAND-1.jpeg",
+    ficha: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/RUVIDIO%20RQDILAND1.pdf",
+  };
+
+  if (key.includes("RQDILAND2")) return {
+    image: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/imagenes/RQDILAND-2.jpeg",
+    ficha: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/RUVIDIO%20RQDILAND2.pdf",
+  };
+
+  if (key.includes("RQDILAND3")) return {
+    image: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/imagenes/RQDILAND-3.jpeg",
+    ficha: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/RUVIDIO%20RQDILAND3.pdf",
+  };
+
+  if (key.includes("KAMIFUL")) return {
+    image: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/imagenes/KAMI-FUL.jpeg",
+    ficha: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/RUVIDIO%20KAMI%20FUL-1.pdf",
+  };
+
+  if (key.includes("LAXMIN")) return {
+    image: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/imagenes/LAXMIN.jpeg",
+    ficha: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/RUVIDIO%20LAXMIN.pdf",
+  };
+
+  if (key.includes("RADILAN")) return {
+    image: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/imagenes/RADILAN.jpeg",
+    ficha: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/RUVIDIO%20RADILAN.pdf",
+  };
+
+  if (key.includes("MIKELE") || key.includes("MIKEL")) return {
+    image: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/imagenes/MIKELE.jpeg",
+    ficha: "https://qputztaeykcchqwqmzvh.supabase.co/storage/v1/object/public/fichas-tecnicas/RUVIDIO%20MIKELE.pdf",
+  };
+
+  return { image: "", ficha: "" };
+};
+
   return (
     <main className="min-h-screen bg-[#F7FAF5] text-[#174D2C]">
       <header className="bg-[#174D2C] text-white">
@@ -182,47 +224,79 @@ Quedo pendiente de la confirmación. ¡Gracias!
 
           
 <div className="mt-10 grid gap-6 md:grid-cols-3">
-  {products.map((product) => (
+ 
+{products.map((product) => {
+  const assets = getProductAssets(product.name);
+
+  return (
     <article
       key={product.name}
-      className="rounded-2xl bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
     >
-      <h3 className="text-xl font-bold">{product.name}</h3>
+      {assets.image && (
+        <div className="flex h-64 items-center justify-center bg-white p-5">
+          <img
+            src={assets.image}
+            alt={product.name}
+            className="h-full w-full object-contain"
+          />
+        </div>
+      )}
 
-      <div className="mt-5 space-y-4">
-        {product.presentations?.map((presentation: any, index: number) => (
-          <div key={index} className="rounded-xl bg-[#EAF5E5] p-4">
-            <p className="text-sm text-gray-600">
-              Presentación: {presentation.volume} litros
+      <div className="p-7">
+        <h3 className="text-xl font-bold">{product.name}</h3>
 
-            </p>
+        <div className="mt-5 space-y-4">
+          {product.presentations?.map(
+            (presentation: any, index: number) => (
+              <div key={index} className="rounded-xl bg-[#EAF5E5] p-4">
+                <p className="text-sm text-gray-600">
+                  Presentación: {presentation.volume} litros
+                </p>
 
-            <p className="mt-2 text-2xl font-black text-green-800">
-              {Number(presentation.price_mxn).toLocaleString("es-MX", {
-                style: "currency",
-                currency: "MXN",
-              })}
-            </p>
-            <button
-  onClick={() => addToCart(product, presentation)}
-  className="mt-4 w-full rounded-full bg-[#174D2C] px-5 py-3 font-bold text-white transition hover:bg-green-700"
->
-  🛒 Agregar al carrito
-</button>
-          </div>
-        ))}
+                <p className="mt-2 text-2xl font-black text-green-800">
+                  {Number(presentation.price_mxn).toLocaleString("es-MX", {
+                    style: "currency",
+                    currency: "MXN",
+                  })}
+                </p>
+
+                <button
+                  onClick={() => addToCart(product, presentation)}
+                  className="mt-4 w-full rounded-full bg-[#174D2C] px-5 py-3 font-bold text-white transition hover:bg-green-700"
+                >
+                  🛒 Agregar al carrito
+                </button>
+              </div>
+            )
+          )}
+        </div>
+
+        {assets.ficha && (
+          <a
+            href={assets.ficha}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 block w-full rounded-full border-2 border-[#174D2C] px-5 py-3 text-center font-bold text-[#174D2C] hover:bg-[#EAF5E5]"
+          >
+            📄 Ver ficha técnica (PDF)
+          </a>
+        )}
+
+        <a
+          href="#contacto"
+          className="mt-5 inline-block font-bold text-green-700"
+        >
+          Conocer más →
+        </a>
+      </div>
+    </article>
+  );
+})}
+
       </div>
 
-      <a
-        href="#contacto"
-        className="mt-6 inline-block font-bold text-green-700"
-      >
-        Conocer más →
-      </a>
-    </article>
-  ))}
-</div>
-
+      
 {cart.length > 0 && (
   <div className="mx-auto mt-10 grid max-w-6xl gap-8 lg:grid-cols-2">
 
