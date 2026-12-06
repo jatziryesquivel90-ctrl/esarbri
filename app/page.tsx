@@ -144,32 +144,40 @@ const getProductAssets = (name: string) => {
 };
 
   return (
-    <main className="min-h-screen bg-[#F7FAF5] text-[#174D2C]">
-      <header className="bg-[#174D2C] text-white">
+    <main className="min-h-screen bg-[#FAF8F1] text-[#183D2B]">
+      <header className="bg-[#183D2B] text-white">
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
           <a href="#" className="text-3xl font-black tracking-wider">
-            ESARBRI<span className="text-[#A3E635]">.</span>
+            ESARBRI<span className="text-[#B18A3B]">.</span>
           </a>
 
           <div className="hidden items-center gap-8 text-sm md:flex">
-            <a href="#" className="text-[#A3E635]">Inicio</a>
-            <a href="#productos" className="hover:text-[#A3E635]">Productos</a>
-            <a href="#nosotros" className="hover:text-[#A3E635]">Nosotros</a>
-            <a href="#contacto" className="hover:text-[#A3E635]">Contacto</a>
+            <a href="#" className="text-[#B18A3B]">Inicio</a>
+            <a href="#productos" className="hover:text-[#B18A3B]">Productos</a>
+            <a href="#nosotros" className="hover:text-[#B18A3B]">Nosotros</a>
+            <a href="#contacto" className="hover:text-[#B18A3B]">Contacto</a>
           </div>
 
-          <a href="#productos" className="rounded-full bg-[#A3E635] px-5 py-2.5 font-bold text-[#174D2C] hover:bg-white">
+          <a href="#productos" className="rounded-full bg-[#B18A3B] px-5 py-2.5 font-bold text-[#183D2B] hover:bg-white">
             Explorar
           </a>
         </nav>
       </header>
-      <section className="bg-[#174D2C] px-6 py-20 text-white">
+      <section
+  className="relative min-h-[720px] flex items-center overflow-hidden px-6 py-20 text-white"
+  style={{
+    backgroundImage: "linear-gradient(90deg, rgba(10,35,20,0.78) 0%, rgba(10,35,20,0.35) 55%, rgba(10,35,20,0.05) 100%), url('/portada-esarbri.png')",
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+  }}
+>
+  
         <div className="mx-auto max-w-7xl">
 
      
 <h1 className="mt-8 max-w-3xl text-5xl font-black leading-tight md:text-7xl">
   Cultivamos ideas,
-  <span className="block text-[#A3E635]">
+  <span className="block text-[#B18A3B]">
     impulsamos el futuro.
   </span>
 </h1>
@@ -182,7 +190,7 @@ const getProductAssets = (name: string) => {
             de tus cultivos.
           </p>
 
-          <a href="#productos" className="mt-9 inline-block rounded-full bg-[#A3E635] px-8 py-4 font-bold text-[#174D2C] hover:bg-white">
+          <a href="#productos" className="mt-9 inline-block rounded-full bg-[#B18A3B] px-8 py-4 font-bold text-[#183D2B] hover:bg-white">
             Explorar productos →
           </a>
         </div>
@@ -202,7 +210,7 @@ const getProductAssets = (name: string) => {
         ))}
       </section>
 
-      <section id="productos" className="bg-[#EAF5E5] px-6 py-20">
+      <section id="productos" className="bg-[#E8DFC9] px-6 py-20">
         {loading && (
   <p className="mt-8 text-center">Cargando productos...</p>
 )}
@@ -263,7 +271,7 @@ const getProductAssets = (name: string) => {
 
                 <button
                   onClick={() => addToCart(product, presentation)}
-                  className="mt-4 w-full rounded-full bg-[#174D2C] px-5 py-3 font-bold text-white transition hover:bg-green-700"
+                  className="mt-4 w-full rounded-full bg-[#183D2B] px-5 py-3 font-bold text-white transition hover:bg-green-700"
                 >
                   🛒 Agregar al carrito
                 </button>
@@ -277,7 +285,7 @@ const getProductAssets = (name: string) => {
             href={assets.ficha}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 block w-full rounded-full border-2 border-[#174D2C] px-5 py-3 text-center font-bold text-[#174D2C] hover:bg-[#EAF5E5]"
+            className="mt-5 block w-full rounded-full border-2 border-[#183D2B] px-5 py-3 text-center font-bold text-[#183D2B] hover:bg-[#EAF5E5]"
           >
             📄 Ver ficha técnica (PDF)
           </a>
@@ -347,7 +355,7 @@ const getProductAssets = (name: string) => {
                     )
                   )
                 }
-                className="rounded-lg bg-[#174D2C] px-3 py-1 font-bold text-white"
+                className="rounded-lg bg-[#183D2B] px-3 py-1 font-bold text-white"
               >
                 +
               </button>
@@ -451,9 +459,9 @@ const getProductAssets = (name: string) => {
         </p>
       </section>
 
-      <footer id="contacto" className="bg-[#174D2C] px-6 py-10 text-center text-white">
+      <footer id="contacto" className="bg-[#183D2B] px-6 py-10 text-center text-white">
         <h2 className="text-2xl font-black tracking-widest">ESARBRI</h2>
-        <p className="mt-2 text-[#A3E635]">Innovación para el campo.</p>
+        <p className="mt-2 text-[#B7C48A]">Innovación para el campo.</p>
         <p className="mt-6 text-sm text-green-100">
           © 2026 ESARBRI. Todos los derechos reservados.
         </p>
