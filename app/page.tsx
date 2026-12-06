@@ -240,7 +240,7 @@ const getProductAssets = (name: string) => {
       className="group overflow-hidden rounded-3xl border border-green-100 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
     >
       {assets.image && (
-        <div className="flex h-64 items-center justify-center bg-white p-5">
+        <div className="flex h-72 items-center justify-center bg-[#F7FAF5] p-5">
           <img
             src={assets.image}
             alt={product.name}
