@@ -145,20 +145,20 @@ const getProductAssets = (name: string) => {
 
   return (
     <main className="min-h-screen bg-[#FAF8F1] text-[#183D2B]">
-      <header className="bg-[#183D2B] text-white">
-        <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-          <a href="#" className="text-3xl font-black tracking-wider">
-            ESARBRI<span className="text-[#B18A3B]">.</span>
+      <header className="absolute top-0 left-0 z-20 w-full bg-[#174D2C]/40 text-white backdrop-blur-sm">
+       <nav className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+         <a href="#" className="text-3xl font-extrabold tracking-tight">
+           ESARBRI<span className="text-[#A3E635]">.</span>
           </a>
 
           <div className="hidden items-center gap-8 text-sm md:flex">
-            <a href="#" className="text-[#B18A3B]">Inicio</a>
-            <a href="#productos" className="hover:text-[#B18A3B]">Productos</a>
-            <a href="#nosotros" className="hover:text-[#B18A3B]">Nosotros</a>
-            <a href="#contacto" className="hover:text-[#B18A3B]">Contacto</a>
+            <a href="#" className="text-[#A3E635]]">Inicio</a>
+            <a href="#productos" className="hover:text-[#A3E635]]">Productos</a>
+            <a href="#nosotros" className="hover:text-[#A3E635]]">Nosotros</a>
+            <a href="#contacto" className="hover:text-[#A3E635]]">Contacto</a>
           </div>
 
-          <a href="#productos" className="rounded-full bg-[#B18A3B] px-5 py-2.5 font-bold text-[#183D2B] hover:bg-white">
+          <a href="#productos" className="rounded-full bg-[#A3E635] px-5 py-2.5 font-bold text-[#183D2B] hover:bg-white">
             Explorar
           </a>
         </nav>
@@ -188,7 +188,7 @@ const getProductAssets = (name: string) => {
            Soluciones agrícolas que acompañan cada etapa del crecimiento de tus cultivos.
           </p>
 
-          <a href="#productos" className="mt-9 inline-block rounded-full bg-[#B18A3B] px-8 py-4 font-bold text-[#183D2B] hover:bg-white">
+          <a href="#productos" className="mt-9 inline-block rounded-full bg-[#A3E635] px-8 py-4 font-bold text-[#183D2B] hover:bg-white">
             Explorar productos →
           </a>
         </div>
