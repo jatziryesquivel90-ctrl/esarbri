@@ -260,7 +260,7 @@ const getProductAssets = (name: string) => {
                   Presentación: {presentation.volume} litros
                 </p>
 
-                <p className="mt-2 text-2xl font-black text-green-800">
+                <p className="mt-2 text-3xl font-extrabold tracking-tight text-[#174D2C]">
                   {Number(presentation.price_mxn).toLocaleString("es-MX", {
                     style: "currency",
                     currency: "MXN",
@@ -269,7 +269,7 @@ const getProductAssets = (name: string) => {
 
                 <button
                   onClick={() => addToCart(product, presentation)}
-                  className="mt-4 w-full rounded-full bg-[#183D2B] px-5 py-3 font-bold text-white transition hover:bg-green-700"
+                 className="mt-4 w-full rounded-full bg-[#174D2C] px-5 py-3.5 font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#A3E635] hover:text-[#174D2C] hover:shadow-lg active:scale-95"
                 >
                   🛒 Agregar al carrito
                 </button>
