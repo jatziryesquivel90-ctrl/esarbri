@@ -171,13 +171,13 @@ const getProductAssets = (name: string) => {
     backgroundPosition: "center",
   }}
 >
-  
+
         <div className="mx-auto max-w-7xl">
 
      
 <h1 className="mt-8 max-w-3xl text-5xl font-black leading-tight md:text-7xl">
   Cultivamos ideas,
-  <span className="block text-[#B18A3B]">
+  <span className="block text-[#A3E635]">
     impulsamos el futuro.
   </span>
 </h1>
@@ -185,9 +185,7 @@ const getProductAssets = (name: string) => {
 
 
           <p className="mt-6 max-w-xl text-lg leading-8 text-green-100">
-            Descubre soluciones agrícolas y bioestimulantes
-            para acompañar el desarrollo y productividad
-            de tus cultivos.
+           Soluciones agrícolas que acompañan cada etapa del crecimiento de tus cultivos.
           </p>
 
           <a href="#productos" className="mt-9 inline-block rounded-full bg-[#B18A3B] px-8 py-4 font-bold text-[#183D2B] hover:bg-white">
