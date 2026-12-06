@@ -237,7 +237,7 @@ const getProductAssets = (name: string) => {
   return (
     <article
       key={product.name}
-      className="overflow-hidden rounded-2xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+      className="group overflow-hidden rounded-3xl border border-green-100 bg-white shadow-md transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
     >
       {assets.image && (
         <div className="flex h-64 items-center justify-center bg-white p-5">
